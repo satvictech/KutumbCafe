@@ -1,25 +1,21 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import About from "@/components/About";
 import Menu from "@/components/Menu";
 import Gallery from "@/components/Gallery";
 import Testimonials from "@/components/Testimonials";
-import Visit from "@/components/Visit";
-import Footer from "@/components/Footer";
+import CtaBand from "@/components/CtaBand";
 
 export default function Home() {
   return (
-    <main className="overflow-x-hidden">
-      <Navbar />
+    <>
       <Hero />
       <Marquee />
       <About />
       <Menu />
-      <Gallery />
+      <Gallery preview />
       <Testimonials />
-      <Visit />
-      <Footer />
-    </main>
+      <CtaBand />
+    </>
   );
 }

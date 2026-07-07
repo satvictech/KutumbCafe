@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import { highlights } from "@/lib/data";
 
@@ -50,6 +51,13 @@ export default function About() {
             Every dish is made fresh, every cup is poured with care, and every
             guest leaves as part of the <span className="font-semibold text-clay">kutumb</span>.
           </p>
+
+          <Link
+            href="/about"
+            className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-clay hover:text-clay-600"
+          >
+            Read our full story &rarr;
+          </Link>
 
           <div className="mt-9 grid grid-cols-2 gap-5 sm:grid-cols-4">
             {highlights.map((h) => (

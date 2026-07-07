@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Logo from "./Logo";
 
 const socials = ["Instagram", "Facebook", "Zomato", "Swiggy"];
@@ -21,10 +22,10 @@ export default function Footer() {
                 Explore
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-cream/70">
-                <li><a href="#about" className="hover:text-gold">About</a></li>
-                <li><a href="#menu" className="hover:text-gold">Menu</a></li>
-                <li><a href="#gallery" className="hover:text-gold">Gallery</a></li>
-                <li><a href="#visit" className="hover:text-gold">Visit</a></li>
+                <li><Link href="/about" className="hover:text-gold">About</Link></li>
+                <li><Link href="/menu" className="hover:text-gold">Menu</Link></li>
+                <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
+                <li><Link href="/contact" className="hover:text-gold">Contact</Link></li>
               </ul>
             </div>
             <div>

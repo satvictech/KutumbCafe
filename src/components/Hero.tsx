@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -45,18 +46,18 @@ export default function Hero() {
             className="reveal mt-9 flex flex-wrap items-center gap-4"
             style={{ animationDelay: "0.3s" }}
           >
-            <a
-              href="#menu"
+            <Link
+              href="/menu"
               className="rounded-full bg-clay px-7 py-3.5 text-sm font-semibold text-cream shadow-lg shadow-clay/30 transition-all hover:-translate-y-0.5 hover:bg-clay-600"
             >
               Explore the Menu
-            </a>
-            <a
-              href="#visit"
+            </Link>
+            <Link
+              href="/contact"
               className="rounded-full border border-cream/40 bg-cream/10 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-all hover:bg-cream/20"
             >
               Reserve a Table
-            </a>
+            </Link>
           </div>
 
           <div

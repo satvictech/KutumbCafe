@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
-import { menu } from "@/lib/data";
+import { featured } from "@/lib/data";
 
 export default function Menu() {
   return (
@@ -20,7 +21,7 @@ export default function Menu() {
         </div>
 
         <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {menu.map((item, i) => (
+          {featured.map((item, i) => (
             <Reveal key={item.name} delay={(i % 3) * 100}>
               <article className="group h-full overflow-hidden rounded-3xl bg-cream shadow-sm ring-1 ring-espresso/5 transition-all hover:-translate-y-1 hover:shadow-xl">
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -55,12 +56,12 @@ export default function Menu() {
         </div>
 
         <div className="mt-12 text-center">
-          <a
-            href="#visit"
+          <Link
+            href="/menu"
             className="inline-flex items-center gap-2 rounded-full border-2 border-clay px-8 py-3.5 text-sm font-semibold text-clay transition-all hover:bg-clay hover:text-cream"
           >
             See the full menu &rarr;
-          </a>
+          </Link>
         </div>
       </div>
     </section>

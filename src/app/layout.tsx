@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -41,8 +43,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${playfair.variable} ${poppins.variable} antialiased`}>
+      <body
+        className={`${playfair.variable} ${poppins.variable} overflow-x-hidden antialiased`}
+      >
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

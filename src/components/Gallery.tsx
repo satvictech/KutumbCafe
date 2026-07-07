@@ -1,8 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import Reveal from "./Reveal";
 import { gallery } from "@/lib/data";
 
-export default function Gallery() {
+export default function Gallery({ preview = false }: { preview?: boolean }) {
+  const images = preview ? gallery.slice(0, 6) : gallery;
+
   return (
     <section id="gallery" className="mx-auto max-w-6xl px-5 py-24">
       <div className="mx-auto max-w-2xl text-center">
@@ -14,13 +17,13 @@ export default function Gallery() {
         </h2>
       </div>
 
-      <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-4 md:grid-cols-4 md:auto-rows-[220px]">
-        {gallery.map((src, i) => (
+      <div className="mt-14 grid auto-rows-[180px] grid-cols-2 gap-4 md:auto-rows-[220px] md:grid-cols-4">
+        {images.map((src, i) => (
           <Reveal
             key={src}
             delay={(i % 4) * 80}
             className={`overflow-hidden rounded-2xl ${
-              i === 0 || i === 3 ? "row-span-2" : ""
+              i % 6 === 0 || i % 6 === 3 ? "row-span-2" : ""
             }`}
           >
             <div className="group relative h-full w-full">
@@ -35,6 +38,17 @@ export default function Gallery() {
           </Reveal>
         ))}
       </div>
+
+      {preview && (
+        <div className="mt-12 text-center">
+          <Link
+            href="/gallery"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-clay px-8 py-3.5 text-sm font-semibold text-clay transition-all hover:bg-clay hover:text-cream"
+          >
+            View full gallery &rarr;
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
