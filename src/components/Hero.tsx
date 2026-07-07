@@ -28,7 +28,7 @@ export default function Hero() {
             className="reveal mt-6 font-display text-5xl font-bold leading-[1.05] text-cream sm:text-6xl md:text-7xl"
             style={{ animationDelay: "0.1s" }}
           >
-            Where Nangloi
+            Where Delhi
             <br />
             <span className="text-gold">feels like family.</span>
           </h1>
