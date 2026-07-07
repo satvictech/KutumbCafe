@@ -1,70 +1,89 @@
 import Reveal from "./Reveal";
+import ReservationForm from "./ReservationForm";
 
 const info = [
-  { label: "Address", value: "Main Rohtak Road, Nangloi, New Delhi – 110041" },
-  { label: "Phone", value: "+91 98XXX XXXXX" },
-  { label: "Hours", value: "Mon–Sun · 9:00 AM – 11:00 PM" },
-  { label: "Email", value: "hello@thekutumbcafe.in" },
+  {
+    label: "Find us",
+    value: "Main Rohtak Road, Nangloi, New Delhi – 110041",
+    icon: "📍",
+  },
+  { label: "Call us", value: "+91 98XXX XXXXX", icon: "📞" },
+  { label: "Open daily", value: "Mon–Sun · 9:00 AM – 11:00 PM", icon: "🕘" },
+  { label: "Email", value: "hello@thekutumbcafe.in", icon: "✉️" },
+];
+
+const perks = [
+  "No pre-payment",
+  "Instant confirmation call",
+  "Free to cancel",
+  "Groups welcome",
 ];
 
 export default function Visit() {
   return (
     <section id="visit" className="mx-auto max-w-6xl px-5 py-24">
-      <div className="overflow-hidden rounded-[2rem] bg-cream-100 shadow-sm ring-1 ring-espresso/5">
-        <div className="grid md:grid-cols-2">
-          {/* Info + reservation */}
-          <Reveal className="p-8 sm:p-12">
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-clay">
-              Visit Us
+      <div className="mx-auto max-w-2xl text-center">
+        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-clay">
+          Reserve Your Table
+        </span>
+        <h2 className="mt-4 font-display text-4xl font-bold text-espresso sm:text-5xl">
+          Save your spot at Kutumb
+        </h2>
+        <p className="mt-4 text-espresso/70">
+          Weekends fill up fast. Book in under a minute — it’s free, and we’ll
+          call to confirm.
+        </p>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-espresso/70">
+          {perks.map((p) => (
+            <span key={p} className="flex items-center gap-1.5">
+              <span className="text-clay">✓</span> {p}
             </span>
-            <h2 className="mt-4 font-display text-4xl font-bold text-espresso">
-              Come say hello
-            </h2>
-            <p className="mt-3 text-espresso/70">
-              Walk in any day of the week, or book ahead for the weekend rush.
-              We’d love to have you at the table.
-            </p>
-
-            <dl className="mt-8 space-y-5">
-              {info.map((row) => (
-                <div key={row.label} className="flex flex-col">
-                  <dt className="text-xs font-semibold uppercase tracking-widest text-clay">
-                    {row.label}
-                  </dt>
-                  <dd className="mt-1 text-espresso/85">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <form className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <input
-                type="text"
-                placeholder="Your name"
-                className="flex-1 rounded-full border border-espresso/15 bg-cream px-5 py-3 text-sm text-espresso outline-none placeholder:text-espresso/40 focus:border-clay"
-              />
-              <button
-                type="submit"
-                className="rounded-full bg-clay px-7 py-3 text-sm font-semibold text-cream transition-colors hover:bg-clay-600"
-              >
-                Reserve
-              </button>
-            </form>
-            <p className="mt-2 text-xs text-espresso/50">
-              Demo form — connect it to your booking system to go live.
-            </p>
-          </Reveal>
-
-          {/* Map */}
-          <div className="min-h-[320px]">
-            <iframe
-              title="The Kutumb Cafe location"
-              src="https://www.google.com/maps?q=Nangloi,+New+Delhi&output=embed"
-              className="h-full min-h-[320px] w-full border-0"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          ))}
         </div>
+      </div>
+
+      <div className="mt-14 grid gap-8 lg:grid-cols-5">
+        {/* Reservation form */}
+        <Reveal className="lg:col-span-3">
+          <ReservationForm />
+        </Reveal>
+
+        {/* Info + map */}
+        <Reveal delay={120} className="lg:col-span-2">
+          <div className="flex h-full flex-col gap-5">
+            <div className="rounded-3xl bg-cream-100 p-7 ring-1 ring-espresso/5">
+              <h3 className="font-display text-xl font-bold text-espresso">
+                Or just drop by
+              </h3>
+              <dl className="mt-5 space-y-4">
+                {info.map((row) => (
+                  <div key={row.label} className="flex items-start gap-3">
+                    <span className="mt-0.5 text-lg">{row.icon}</span>
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-widest text-clay">
+                        {row.label}
+                      </dt>
+                      <dd className="mt-0.5 text-sm text-espresso/85">
+                        {row.value}
+                      </dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <div className="min-h-[220px] flex-1 overflow-hidden rounded-3xl ring-1 ring-espresso/5">
+              <iframe
+                title="The Kutumb Cafe location"
+                src="https://www.google.com/maps?q=Nangloi,+New+Delhi&output=embed"
+                className="h-full min-h-[220px] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
